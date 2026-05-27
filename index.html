@@ -35,8 +35,16 @@
       </div>
     </header>
 
+    <nav class="mobile-dock" aria-label="Navegação rápida mobile">
+      <span class="mobile-progress" aria-hidden="true"><i id="mobile-progress-bar"></i></span>
+      <a href="#inicio" data-section-link="inicio">Início</a>
+      <a href="#frentes" data-section-link="frentes">Frentes</a>
+      <a href="#metodo" data-section-link="metodo">Método</a>
+      <a href="#contato" data-section-link="contato">Contato</a>
+    </nav>
+
     <main id="inicio">
-      <section class="intro">
+      <section class="intro" data-section-id="inicio">
         <div class="intro-meta" data-reveal>
           <span>São Luís, MA</span>
           <span>IA jurídica com governança</span>
@@ -60,7 +68,7 @@
         </div>
       </section>
 
-      <section class="work-section" id="frentes" aria-labelledby="frentes-title">
+      <section class="work-section" id="frentes" data-section-id="frentes" aria-labelledby="frentes-title">
         <div class="work-heading" data-reveal>
           <p>Frentes de atuação</p>
           <h2 id="frentes-title">Quatro entradas. Uma operação mais previsível.</h2>
@@ -79,7 +87,7 @@
 
           <div class="work-list">
             <article class="work-item active" data-visual="/visuals/bpo.svg" data-number="01" data-label="BPO Jurídico" data-alt="Visual abstrato da frente BPO Jurídico" data-reveal>
-              <a href="https://www.lexosai.com.br/bpo-juridico" target="_blank" rel="noreferrer">
+              <a href="https://www.lexosai.com.br/bpo-juridico" target="_blank" rel="noreferrer" aria-label="Abrir frente BPO Jurídico">
                 <span>01</span>
                 <h3>BPO Jurídico</h3>
                 <p>Produção de minutas avançadas com briefing qualificado, ancoragem documental, prazo definido e revisão humana.</p>
@@ -88,7 +96,7 @@
             </article>
 
             <article class="work-item" data-visual="/visuals/training.svg" data-number="02" data-label="Treinamento" data-alt="Visual abstrato da frente Treinamento de IA" data-reveal>
-              <a href="https://www.lexosai.com.br/treinamento" target="_blank" rel="noreferrer">
+              <a href="https://www.lexosai.com.br/treinamento" target="_blank" rel="noreferrer" aria-label="Abrir frente Treinamento e Implantação">
                 <span>02</span>
                 <h3>Treinamento e Implantação</h3>
                 <p>IA aplicada à rotina real do escritório, com comandos reutilizáveis, fluxos de conferência e governança.</p>
@@ -97,7 +105,7 @@
             </article>
 
             <article class="work-item" data-visual="/visuals/agents.svg" data-number="03" data-label="Agentes" data-alt="Visual abstrato da frente Agentes e Sistemas" data-reveal>
-              <a href="https://www.lexosai.com.br/agentes-sistemas" target="_blank" rel="noreferrer">
+              <a href="https://www.lexosai.com.br/agentes-sistemas" target="_blank" rel="noreferrer" aria-label="Abrir frente Agentes e Sistemas">
                 <span>03</span>
                 <h3>Agentes e Sistemas</h3>
                 <p>Projetos-piloto para automatizar triagem, análise documental, revisão e rotinas internas de operação jurídica.</p>
@@ -106,7 +114,7 @@
             </article>
 
             <article class="work-item" data-visual="/visuals/bpo.svg" data-number="04" data-label="Raio-X" data-alt="Visual abstrato da frente Raio-X da IA Jurídica" data-reveal>
-              <a href="https://www.lexosai.com.br/raio-x" target="_blank" rel="noreferrer">
+              <a href="https://www.lexosai.com.br/raio-x" target="_blank" rel="noreferrer" aria-label="Abrir frente Raio-X da IA Jurídica">
                 <span>04</span>
                 <h3>Raio-X da IA Jurídica</h3>
                 <p>Mapeamento de gargalos, riscos e oportunidades antes de implantar ferramentas, agentes ou novas esteiras.</p>
@@ -117,7 +125,7 @@
         </div>
       </section>
 
-      <section class="method-section" id="metodo">
+      <section class="method-section" id="metodo" data-section-id="metodo">
         <div class="method-copy" data-reveal>
           <p>Método LEX.OS</p>
           <h2>Não é uma vitrine de tecnologia. É desenho de operação.</h2>
@@ -129,7 +137,7 @@
         </div>
       </section>
 
-      <section class="closing" id="contato">
+      <section class="closing" id="contato" data-section-id="contato">
         <p data-reveal>Próximo movimento</p>
         <h2 data-reveal>Se a IA já entrou no escritório, a operação precisa acompanhar.</h2>
         <a data-reveal href="https://wa.me/5598981557382?text=Ol%C3%A1%2C%20quero%20fazer%20um%20diagn%C3%B3stico%20da%20opera%C3%A7%C3%A3o%20jur%C3%ADdica%20com%20a%20LEX.OS%20AI." target="_blank" rel="noreferrer">Falar com a LEX.OS AI</a>

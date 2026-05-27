@@ -81,6 +81,10 @@ a {
   border-color: rgba(201, 176, 110, 0.72);
 }
 
+.mobile-dock {
+  display: none;
+}
+
 .site-header {
   position: fixed;
   inset: 18px 24px auto;
@@ -204,6 +208,30 @@ p {
   font-weight: 900;
 }
 
+.intro-actions a::before,
+.closing a::before,
+.work-item a::before,
+.method-grid article::before {
+  content: "";
+  position: absolute;
+  left: var(--tap-x, 50%);
+  top: var(--tap-y, 50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(112, 221, 255, 0.28);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.intro-actions a.is-tapping::before,
+.closing a.is-tapping::before,
+.work-item a.is-tapping::before,
+.method-grid article.is-tapping::before {
+  animation: tapPulse 620ms ease;
+}
+
 .intro-actions a:first-child,
 .closing a {
   color: #06111c;
@@ -323,6 +351,7 @@ p {
   min-height: 250px;
   padding: 28px 0;
   border-top: 1px solid var(--line);
+  overflow: hidden;
 }
 
 .work-item:last-child a {
@@ -386,6 +415,8 @@ p {
 }
 
 .method-grid article {
+  position: relative;
+  overflow: hidden;
   min-height: 320px;
   padding: 24px;
   border: 1px solid var(--line);
@@ -454,6 +485,17 @@ footer {
   }
 }
 
+@keyframes tapPulse {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(44);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -464,6 +506,12 @@ footer {
     transition-duration: 0.001ms !important;
   }
 
+  .cursor-orbit {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
   .cursor-orbit {
     display: none;
   }
@@ -500,17 +548,90 @@ footer {
 }
 
 @media (max-width: 680px) {
+  body {
+    padding-bottom: 84px;
+  }
+
+  .cursor-orbit {
+    display: none;
+  }
+
+  .stage-grid {
+    background-size: 58px 58px, 58px 58px, 100% 100%, auto;
+  }
+
   .site-header {
     inset: 10px 12px auto;
     padding: 10px;
+    grid-template-columns: 1fr;
+    min-height: 62px;
   }
 
   .brand span {
     font-size: 12px;
   }
 
+  .brand img {
+    width: 36px;
+    height: 42px;
+  }
+
   .site-header nav {
     display: none;
+  }
+
+  .mobile-dock {
+    position: fixed;
+    inset: auto 12px 12px;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: rgba(2, 9, 20, 0.78);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(18px);
+  }
+
+  .mobile-progress {
+    position: absolute;
+    inset: 0 10px auto;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(216, 222, 233, 0.14);
+  }
+
+  .mobile-progress i {
+    display: block;
+    width: var(--mobile-progress, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cyan), var(--gold));
+    transition: width 140ms ease;
+  }
+
+  .mobile-dock a {
+    display: grid;
+    place-items: center;
+    min-height: 42px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    transition: color 180ms ease, background 180ms ease, transform 180ms ease;
+  }
+
+  .mobile-dock a.is-active {
+    color: #06111c;
+    background: var(--ink);
+  }
+
+  .mobile-dock a:active {
+    transform: scale(0.96);
   }
 
   .intro,
@@ -521,22 +642,85 @@ footer {
   }
 
   .intro {
-    padding-top: 120px;
+    min-height: 94vh;
+    padding-top: 118px;
   }
 
   .intro h1 {
-    font-size: clamp(54px, 19vw, 86px);
+    font-size: clamp(50px, 17.6vw, 82px);
+    line-height: 0.86;
+  }
+
+  .intro-copy {
+    font-size: 17px;
+  }
+
+  .intro-actions {
+    display: grid;
+  }
+
+  .intro-actions a,
+  .closing a {
+    width: 100%;
+  }
+
+  .work-section,
+  .method-section,
+  .closing {
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  .work-heading,
+  .method-copy {
+    gap: 18px;
+    margin-bottom: 38px;
+  }
+
+  .work-heading h2,
+  .method-copy h2,
+  .closing h2 {
+    font-size: clamp(38px, 13vw, 66px);
+  }
+
+  .visual-card {
+    min-height: 330px;
+    border-radius: 12px;
+  }
+
+  .visual-card div {
+    inset: auto 16px 16px;
   }
 
   .work-item a {
     grid-template-columns: 44px 1fr;
+    min-height: 220px;
+    padding: 24px 0;
+  }
+
+  .work-item h3 {
+    font-size: clamp(36px, 12.6vw, 58px);
+  }
+
+  .work-item p {
+    font-size: 16px;
   }
 
   .work-item em {
     grid-column: 2;
   }
 
+  .method-grid article {
+    min-height: 260px;
+    border-radius: 12px;
+  }
+
+  .method-grid span {
+    margin-bottom: 70px;
+  }
+
   footer {
     display: grid;
+    padding-bottom: 110px;
   }
 }
