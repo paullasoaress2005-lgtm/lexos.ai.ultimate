@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Treinamento de IA para equipes jurídicas</title>
+  <desc id="desc">Mapa abstrato de aprendizagem com pontos conectados.</desc>
+  <rect width="1200" height="900" fill="#020a14"/>
+  <g stroke="#70ddff" stroke-width="2" opacity=".5" fill="none">
+    <path d="M170 620c160-280 358-380 594-282 134 56 222 38 292-60"/>
+    <path d="M170 620c190-90 354-90 492 0 130 84 246 92 348 24"/>
+    <path d="M230 260c90 120 218 148 382 84 210-82 336-28 438 156"/>
+  </g>
+  <g fill="#d8dee9">
+    <circle cx="170" cy="620" r="18"/>
+    <circle cx="370" cy="396" r="12"/>
+    <circle cx="612" cy="344" r="22"/>
+    <circle cx="764" cy="620" r="14"/>
+    <circle cx="1010" cy="644" r="18"/>
+    <circle cx="1050" cy="500" r="10"/>
+  </g>
+  <g fill="#c9b06e" opacity=".9">
+    <circle cx="230" cy="260" r="10"/>
+    <circle cx="908" cy="296" r="16"/>
+  </g>
+  <text x="118" y="740" fill="#f5f8fb" font-family="Inter,Arial" font-size="78" font-weight="800">TREINAMENTO</text>
+  <text x="122" y="796" fill="#70ddff" font-family="Inter,Arial" font-size="24" letter-spacing="9">IA COM PADRAO</text>
+</svg>
